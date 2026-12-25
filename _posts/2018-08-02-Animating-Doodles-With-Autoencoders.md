@@ -78,7 +78,7 @@ I added a _brownian bridge_ to the path obtained by linearly interpolating betwe
 * Generate a gaussian random walk. Let's call this sequence of vectors $X_t$, where $0 \leq t \leq 1$ is the time index of the points in the walk.
 * To make the brownian bridge $Y_t$, we just do the following:
 
-$$Y_t = X_t - t X_t$$
+$$Y_t = X_t - t X_1$$
 
 Now that we got a random walk beginning and ending with 0, we can add this to each of the interpolating paths between the input images. Here's the same tree animation as above, with added brownian bridges using different standard deviations for the random walks:
 

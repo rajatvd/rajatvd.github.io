@@ -78,7 +78,7 @@ $$a(t) = \frac{dL}{dz(t)}$$
 
 Note that $a(t)$ is taken as a row vector to avoid writing transposes everywhere. If we know this gradient at all times, we can simply use the chain rule to find the gradient with respect to the neural network parameters $\theta$, by summing up the contributions of each time step going backward. In the continuous domain, this amounts to an integral:
 
-$$\frac{dL}{d \theta} = \int_{t_1}^{t_0} a(t) \frac{\partial f(z(t), t; \theta)}{\partial \theta} dt$$
+$$\frac{dL}{d \theta} = -\int_{t_1}^{t_0} a(t) \frac{\partial f(z(t), t; \theta)}{\partial \theta} dt \label{theta_grad}$$
 
 Note that this is a hand-wavy explanation, and I have shoved some intricacies under the rug.
 
@@ -86,7 +86,7 @@ But how do we find the adjoint state? Well, this requires some slightly involved
 
 First, we need to better understand the transformation that the ODE-net is performing:
 
-$$z(t_1) =  z(t_0) + \int_{t_0}^{t_1} f(z(t), t; \theta) dt \label{theta_grad}$$
+$$z(t_1) =  z(t_0) + \int_{t_0}^{t_1} f(z(t), t; \theta) dt$$
 
 We can break this up into a composition of infinitesimal transformations $T_\epsilon$, each of which advance the state $z$ by some tiny amount of time $\epsilon$:
 

@@ -185,7 +185,7 @@ The first operation, sum, is pretty self-explanatory. It's basically the `numpy.
 
 The product operation is, in essence, a generalization of the outer product of two vectors to general tensors. In einstein notation, combining two factors amounts to treating two factors as one by multiplying their entries to get a bigger factor:
 
-$$A_{ij} B_{kl} -> (AB)_{ijkl}$$
+$$A_{ij} B_{kl} \to (AB)_{ijkl}$$
 
 The product takes each element in one factor and multiplies it with a _whole_ copy of the other factor. So the size of the final result is the product of the total sizes of the individual factors, which is much larger. Each element of the final product is just the result of multiplying two numbers, so the total number of multiplications is the total number of entries in the final product. This is easy to visualize again:
 
