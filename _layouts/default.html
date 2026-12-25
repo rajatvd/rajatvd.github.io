@@ -71,8 +71,13 @@
 						<p class="site-description">{{ site.description }}</p>
 					</div>
 
-					<a href="{{ site.baseurl }}/" class="site-avatar"><img
-							src="{{ site.baseurl }}/{{ site.avatar }}" /></a>
+					<a href="{{ site.baseurl }}/" class="site-avatar" aria-label="EigenTales home">
+						<img src="{{ site.baseurl }}/images/logo_static.png" width="100" height="100" alt="">
+						<video hidden autoplay muted playsinline loop width="100" height="100" aria-hidden="true"
+							poster="{{ site.baseurl }}/images/logo_static.png">
+							<source src="{{ site.baseurl }}/{{ site.avatar }}" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+						</video>
+					</a>
 					<nav>
 						<a href="{{ site.baseurl }}/">Blog</a>
 						<a href="{{ site.baseurl }}/projects">Projects</a>

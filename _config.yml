@@ -9,8 +9,8 @@ title: EigenTales
 # Short bio or description (displayed in the header)
 description: Explorations and expositions in <br>math, physics, and computer science.
 
-# URL of your avatar or profile pic (you could use your GitHub profile pic)
-avatar: images/logo_anim_small.gif
+# Moving colors inside the E. The static logo supplies the outline.
+avatar: images/logo-colors.mp4
 
 #
 # Flags below are optional

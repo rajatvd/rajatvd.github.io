@@ -230,6 +230,18 @@ table {
   }
 }
 
+/* Only the colors move. Use the favicon as the silhouette, or show it alone. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (mask-image: url("images/logo_static.png")) {
+    .site-avatar img { display: none; }
+    .site-avatar video {
+      display: inline-block;
+      pointer-events: none;
+      mask: url("images/logo_static.png") center / contain no-repeat;
+    }
+  }
+}
+
 .site-info {
   flex: 1 1 auto;
 
