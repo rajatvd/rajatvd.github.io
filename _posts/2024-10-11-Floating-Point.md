@@ -27,7 +27,7 @@ Some approximation is necessary since there are an infinite number of real numbe
 
 A simple solution is **rounding** -- just round off the real number after some decimal places and store the remaining digits.
 
-<video width="100%" controls="controls" loop="loop" autoplay muted>
+<video width="100%" controls="controls" loop="loop" autoplay muted playsinline>
   <source src="{{site.baseurl}}/images/floating_point/mp4s/RoundOff.mp4" type="video/mp4">
 </video>
 
@@ -65,7 +65,7 @@ For example, if we are measuring lengths, having a constant absolute error of **
 Instead, a system which always introduces a constant relative error of **1%** can be used for all these applications consistently.
 
 
-<video width="100%" controls="controls" loop="loop" autoplay muted>
+<video width="100%" controls="controls" loop="loop" autoplay muted playsinline>
   <source src="{{site.baseurl}}/images/floating_point/mp4s/AbsVsRelError.mp4" type="video/mp4">
 </video>
 
@@ -100,7 +100,7 @@ where we used the fact that the derivative of $\log x$ is $1/x$.
 So now, if we want a storage scheme that has a fixed relative error, we can simply **store the logarithm of the number using fixed point.**
 This is essentially what floating point does!
 
-<video width="100%" controls="controls" loop="loop" autoplay muted>
+<video width="100%" controls="controls" loop="loop" autoplay muted playsinline>
   <source src="{{site.baseurl}}/images/floating_point/mp4s/LogFixedPoint.mp4" type="video/mp4">
 </video>
 
@@ -131,7 +131,7 @@ The exact choice of how many bits to use for $m$ and $e$ is determined by the **
 
 Instead here's a brief illustration of the standard on a simple example.
 
-<video width="100%" controls="controls" loop="loop" autoplay muted>
+<video width="100%" controls="controls" loop="loop" autoplay muted playsinline>
   <source src="{{site.baseurl}}/images/floating_point/mp4s/IEEE.mp4" type="video/mp4">
 </video>
 
@@ -231,8 +231,8 @@ For $\vert x \vert \ll 1$, the first approach involves subtracting two nearly eq
 
 
 <figure class="floating-point-plots-fig">
-  <img src="{{site.baseurl}}/images/floating_point/32bit.svg" alt="Identity Function" class="floating-point-plots-img">
-  <img src="{{site.baseurl}}/images/floating_point/64bit.svg" alt="Identity Function" class="floating-point-plots-img">
+  <img src="{{site.baseurl}}/images/floating_point/32bit.svg" alt="Relative error of (x + 5) - 5 and (x * 5) / 5 against x, 32-bit floating point" class="floating-point-plots-img">
+  <img src="{{site.baseurl}}/images/floating_point/64bit.svg" alt="Relative error of (x + 5) - 5 and (x * 5) / 5 against x, 64-bit floating point" class="floating-point-plots-img">
 </figure>
 
 The two floating point formats have different precisions, but the qualitative behavior is the same. For $\vert x\vert>1$, both approaches have a relative error around the machine precision. For $\vert x\vert \ll 1$, the relative error in the output of the intermediate subtraction approach blows up, while the intermediate multiplication approach remains stable. 

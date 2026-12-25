@@ -5,6 +5,7 @@ watch: true
 excerpt:  I train autoencoders to identify components of doodles using a synthetic dataset, and use them to create nifty animations by interpolating in latent space.
 image: 
     path: images/anim_dood/danceman_brownian_std1.2.gif
+    share: images/anim_dood/sample_dataset.png
     width: 25%
 comments: true
 

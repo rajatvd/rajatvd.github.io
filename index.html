@@ -29,14 +29,14 @@ layout: default
 			{% assign ext = post.image.path | split: "." | last %}
 			{% if ext == 'mp4' %}
 
-			<video width="100%" loop="loop" autoplay muted>
+			<video width="100%" loop="loop" autoplay muted playsinline>
 				<source src="{{site.baseurl}}/{{ post.image.path }}" type="video/mp4">
 			</video>
 
 			{% else %}
 
 			<figure style="margin: 20px auto; text-align: center;" width='100%'>
-				<img src="{{site.baseurl}}/{{ post.image.path }}" alt='missing' width='{{post.image.width}}'
+				<img src="{{site.baseurl}}/{{ post.image.path }}" alt="Cover image for {{ post.title | escape }}" width='{{post.image.width}}'
 					style='margin:20px auto; display:inline-block' text-align='center' />
 			</figure>
 			{% endif %}
