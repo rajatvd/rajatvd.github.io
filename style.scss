@@ -425,6 +425,29 @@ details[open] summary {
 }
 
 
+// Wide equations and tables scroll on their own instead of widening the page.
+// Above 1200px (the .container width) there is room to spill into the margin.
+@media screen and (max-width: 1200px) {
+  .entry .MathJax_Display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    // MathJax's 1em margins, partly moved inside: overflow would shave tall
+    // glyphs, and phone scrollbars sit over the bottom edge
+    margin: calc(1em - 2px) 0 calc(1em - 5px);
+    padding: 2px 0 5px;
+  }
+}
+
+.entry > table {
+  @include mobile {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+
 // Settled on moving the import of syntax highlighting to the bottom of the CSS
 // ... Otherwise it really bloats up the top of the CSS file and makes it difficult to find the start
 @import "highlights";

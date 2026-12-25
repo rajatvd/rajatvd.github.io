@@ -25,6 +25,37 @@ video {
   margin: 0;
   background: #f6f3ea;
   object-fit: contain;
+  touch-action: manipulation;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("/fonts/google-sans/normal.woff2") format("woff2");
+  font-weight: 400 700;
+}
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: rgba(246, 243, 234, 0.92);
+  color: #444;
+  font: 15px/1.4 "Google Sans", sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+#hint.visible {
+  opacity: 1;
+}
+#hint .touch,
+#hint.touch .mouse {
+  display: none;
+}
+#hint.touch .touch {
+  display: inline;
 }
 </style>
 <script>
@@ -1748,13 +1779,58 @@ video {
     }
   }
 
+  // Tap or click: the left third goes back, the rest goes forward.
+  let press = null;
+
+  function handlePointerdown(event) {
+    // A second finger means a pinch, not a tap.
+    press = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
+  }
+
+  function handleClick(event) {
+    if (!press || Math.hypot(event.clientX - press.x, event.clientY - press.y) > 10) {
+      return;
+    }
+    // Measure against the visible area, so the sides still work when zoomed in.
+    const view = window.visualViewport;
+    const left = view ? view.offsetLeft : 0;
+    const width = view ? view.width : window.innerWidth;
+    if (event.clientX - left < width / 3) {
+      actionPrevious();
+    } else {
+      actionNext();
+    }
+  }
+
+  const HINT_MS = 8000;
+
+  function showHint() {
+    const hint = document.getElementById('hint');
+    const hide = () => hint.classList.remove('visible');
+    if (mode === 'playing' || currentIndex !== 0) {
+      return;
+    }
+    hint.classList.toggle('touch', window.matchMedia('(pointer: coarse)').matches);
+    hint.classList.add('visible');
+    setTimeout(hide, HINT_MS);
+    video.addEventListener('play', hide, { once: true });
+  }
+
   function initialize() {
     video = document.getElementById(videoId);
     document.body.tabIndex = -1;
     document.body.focus({ preventScroll: true });
     window.addEventListener('keydown', handleKeydown, true);
+    video.addEventListener('pointerdown', handlePointerdown);
+    video.addEventListener('click', handleClick);
     window.addEventListener('blur', publish);
-    video.addEventListener('loadedmetadata', () => pauseAtCheckpoint(0), { once: true });
+    video.addEventListener('loadedmetadata', () => {
+      // Keep a tap or key press made before the video was ready.
+      if (mode === 'loading') {
+        pauseAtCheckpoint(0);
+      }
+      showHint();
+    }, { once: true });
     video.addEventListener('ended', () => {
       if (mode === 'playing' && targetIndex !== null) {
         pauseAtCheckpoint(targetIndex);
@@ -1762,6 +1838,7 @@ video {
     });
     if (video.readyState >= 1) {
       pauseAtCheckpoint(0);
+      showHint();
     } else {
       publish();
     }
@@ -1773,5 +1850,6 @@ video {
 </head>
 <body>
 <video id="deck" src="deck.mp4" preload="auto" playsinline tabindex="-1"></video>
+<div id="hint"><span class="touch">Tap to continue, left side to go back</span><span class="mouse">Click or press → to continue, ← to go back</span></div>
 </body>
 </html>
